@@ -1,97 +1,68 @@
-<h1 align="center">Rima Nafougui</h1>
+# Rima Nafougui
 
-<p align="center">
-  <strong>Computer Science Student — Full-Stack, AI Integration & Data Engineering</strong><br/>
-  Building scalable full-stack applications, AI-powered pipelines, and automated data systems.<br/>
-  B.Sc. Computer Science — Université de Montréal · Montréal, QC
-</p>
+Computer Science student at Université de Montréal (B.Sc., expected Dec. 2028). I build full-stack platforms, AI search tools and fast C++, with tests and CI behind them.
 
-<p align="center">
-  <a href="https://rimanafougui.com">Portfolio</a> ·
-  <a href="https://linkedin.com/in/rima-nafougui">LinkedIn</a> ·
-  <a href="mailto:nafouguirima@gmail.com">Email</a>
-</p>
+**Looking for a Summer 2027 software engineering internship** · Montréal, QC
 
-<p align="center">
-   <strong>Seeking Summer 2027 internships</strong> — software engineering, ML systems, fintech
-</p>
+[Portfolio](https://rimanafougui.com) · [LinkedIn](https://linkedin.com/in/rima-nafougui) · [Email](mailto:nafouguirima@gmail.com)
 
----
+## Projects
 
-### About
+### [RCapsule](https://github.com/RimaNafougui/rcapsule) · [Live](https://rcapsule.com)
 
-I'm a Computer Science student at Université de Montréal (B.Sc., expected 2028), focused on AI/ML and data engineering. Before university, I led technology at a non-profit and worked as a freelance developer. Today I build full-stack and AI-integrated projects, from serverless ML pipelines to semantic search systems.
+AI wardrobe platform that I built and run end to end.
 
----
+- Stripe subscription billing: Checkout, customer portal, and signed webhooks with event deduplication
+- 60 API routes on PostgreSQL with Row-Level Security, plus AWS Lambda image processing (Docker, ECR)
+- AI outfit recommendations using OpenAI, with Claude as a fallback
+- 151 tests with enforced coverage thresholds, run in GitHub Actions CI
 
-### Currently
+`TypeScript` `Next.js` `PostgreSQL` `Stripe` `Redis` `AWS`
 
-- B.Sc. Computer Science — Université de Montréal
-- Looking for Summer 2027 internships in software engineering, ML systems, or fintech
-- Languages: French (native), Arabic (native), English (professional), Korean (learning), Mandarin Chinese(Learning)
+### [tagstream](https://github.com/RimaNafougui/tagstream)
 
----
+C++20 stream tagger that finds company names in headlines and tags them with stock tickers.
 
-### Experience
+- Matches 10,398 names at 2.1M lines/s on synthetic headlines, about 1,770x faster than a naive matcher
+- Hand-written Aho-Corasick automaton; a flat transition table gave 1.77x the throughput for 28 MB more memory
+- 29 tests, including property tests against a naive matcher, run in CI on Linux and macOS under AddressSanitizer and UBSan
 
-**Director of Technology** — Careforall.org (non-profit) · *Mar 2026 – Aug 2026*<br/>
-Owned infrastructure, SEO, security, and email deliverability for the organization.
+`C++20` `CMake` `GoogleTest`
 
-**Freelance Developer** — Independent · *Mar 2026 – Aug 2026*<br/>
-Full-stack and AI-integrated web/mobile development for independent clients, specializing in RAG pipelines, vector search, and API integrations.
+### [ArXiv RAG Research Assistant](https://github.com/RimaNafougui/ArxivSearchEngine) · [Live](https://huggingface.co/spaces/RimaNafougui/ArxivSearchEngine)
 
-**Programming Tutor** — Cégep Ahuntsic / Freelance · *May 2025 – May 2026*<br/>
-Tutored 15+ students weekly in Java, Python, JavaScript, SQL, Swift, and Kotlin.
+Answers research questions using the 1,200 most recent papers it has collected from arXiv.
 
----
+- Daily ETL pipeline on GitHub Actions that chunks, embeds and stores papers in pgvector
+- Hybrid search: vector similarity and full-text search, combined with reciprocal rank fusion
+- MCP server that lets AI agents such as Claude Code search the papers
+- Cut database storage by 48% with no loss in retrieval quality on a 20-question evaluation
 
-### Technical Skills
+`Python` `pgvector` `OpenAI API` `MCP`
 
-| Category | Technologies |
-| :--- | :--- |
-| **Languages** | JavaScript / TypeScript, Python, Java, Swift, Kotlin, C#, PHP, Rust, SQL |
-| **Frontend** | React, Next.js, Vue.js, Tailwind CSS, Framer Motion, SwiftUI |
-| **Backend** | Node.js, Express, Spring Boot, ASP.NET, RESTful APIs |
-| **Data & AI** | Supabase (pgvector), Vector Embeddings, RAG, Google Gemini, OpenAI API |
-| **Databases** | PostgreSQL, MySQL, MongoDB, MS SQL Server |
-| **DevOps & Cloud** | AWS (Lambda, ECR, API Gateway), Docker, GitHub Actions, Vercel, Railway |
-| **Tools** | Git, Postman, Power BI, Figma, Unity, VS Code, Xcode, IntelliJ |
+### [Ghostly Echoes](https://github.com/RimaNafougui/Ghostly-Echoes) · [Play](https://rimanafougui.github.io/Ghostly-Echoes/)
 
----
+Browser game where each failed run becomes a replay that helps you clear the stage. **Top 3 at an AWS workshop with 50 participants.**
 
-### Featured Projects
+- Built spec-first with the Kiro AI coding tool, checking AI-generated code task by task with tests
+- Deterministic simulation that replays runs exactly from their recorded inputs
 
-#### [ArXiv RAG Research Assistant](https://github.com/RimaNafougui/ArxivSearchEngine) · [Live demo](https://huggingface.co/spaces/RimaNafougui/ArxivSearchEngine)
-Full-stack AI application that answers questions about AI/ML and quantitative finance research, using a Retrieval-Augmented Generation (RAG) architecture over arXiv papers.
-- Idempotent ETL pipeline on a daily GitHub Actions schedule — fetches cs.AI / cs.LG / cs.CL / cs.CV and q-fin papers, chunks them, and stores embeddings in Supabase pgvector
-- Hybrid search combining pgvector cosine similarity with full-text search (RRF fusion)
-- Agentic query routing with gpt-4o-mini — decides to search, ask for clarification, or decline out-of-scope queries before touching the vector store
-- Two-pass multi-hop retrieval, streaming answers, and a similarity-based confidence label with a top-3 sources sidebar
-- Stack: Python, Supabase (pgvector), OpenAI API, Streamlit, FastAPI, GitHub Actions
+`JavaScript` `Node.js`
 
-#### [RCapsule — Smart Closet Manager](https://github.com/RimaNafougui/rcapsule) · [Live demo](https://rcapsule.com)
-Full-stack wardrobe management application with AI-powered outfit recommendations and a serverless ML pipeline for real-time background removal.
-- Containerized AWS Lambda + ECR pipeline processing 176MB ONNX models
-- Chrome Extension with DOM scraping reducing manual data entry by 90%
-- OpenAI API + OpenWeatherMap for weather-aware personalized suggestions
-- Stack: Next.js, TypeScript, Supabase, PostgreSQL, AWS Lambda, NextAuth.js, OpenAI API
+**Also:** [ExpenseFlow](https://github.com/RimaNafougui/expenseflow), a personal finance REST API in Java 21 and Spring Boot 3 · [MealMatch](https://github.com/RimaNafougui/MealMatch), a four-person team project where I was Scrum Master
 
-#### [ExpenseFlow — Personal Finance REST API](https://github.com/RimaNafougui/expenseflow)
-Production-grade RESTful API for income and expense tracking with role-based access control and automated testing.
-- JWT authentication with role-based authorization, pagination, and advanced filtering
-- 18+ unit and integration tests (JUnit 5, Mockito, MockMvc) with JaCoCo coverage reporting
-- Deployed to Railway with automated CI/CD via GitHub Actions
-- Stack: Spring Boot 3, Java 21, PostgreSQL, JWT, Maven, JaCoCo
+## Experience
 
-#### [Supply Chain Disruption Analytics](https://github.com/RimaNafougui/SupplyChainBI)
-End-to-end BI pipeline analyzing 10,000+ global shipments to identify disruption patterns and support data-driven logistics decisions.
-- Star schema data model with 50+ DAX measures for prescriptive analytics
-- Uncovered selection bias masking $99K in mitigation value
-- 4-page interactive Power BI dashboard with drill-through on $17M+ in annual shipping costs
-- Stack: Power BI, Python, DAX
+- **Director of Technology (volunteer), Careforall.org** · Mar. to Aug. 2026. Built the member portal, replaced a legacy WordPress site and ran the production infrastructure.
+- **Software Developer (contract), Diligence Wealth Management, Manulife Wealth** · Mar. to May 2026. Cut weekly data entry from about 10 hours to 15 minutes with Python pipelines.
+- **Programming Tutor, Ahuntsic College** · May 2025 to May 2026. Taught algorithms and object-oriented programming to 15+ students.
 
----
+## Skills
 
-<p align="center">
-  <sub>Rima Nafougui · 2026</sub>
-</p>
+- **Languages:** Java, Python, JavaScript/TypeScript, SQL, C++
+- **Web and backend:** React, Next.js, Node.js, Spring Boot, REST APIs
+- **Data and cloud:** PostgreSQL, Redis, AWS (Lambda, ECR), Docker, GitHub Actions
+- **Testing:** GoogleTest, Vitest, JUnit 5
+- **AI tools:** Claude Code, Kiro
+
+Competed in the 2026 ICPC North America East Division Regional. I speak French, Arabic and English, and I'm learning Korean and Mandarin.
